@@ -1,64 +1,54 @@
 import React from "react";
 import { StaticImage } from "gatsby-plugin-image";
-import SkillsSection from "./skills";
-import * as styles from "../css/aboutme.module.css"; // Ensure the path to your CSS module is correct
-import { aboutMeData } from "../../data/aboutme-data"; // Import the data
+import * as styles from "../css/aboutme.module.css";
+import { aboutMeData } from "../../data/aboutme-data";
 
-const AboutMe = () => {
-  const [showMore, setShowMore] = React.useState(false);
-
-  const toggleShowMore = () => {
-    setShowMore(!showMore);
-  };
-
-  const scrollToSkills = () => {
-    const skillsSection = document.getElementById('skills');
-    const navbarHeight = 80; // Set the height of your navbar here
-    const scrollPosition = skillsSection.offsetTop - navbarHeight;
-    window.scrollTo({
-      top: scrollPosition,
-      behavior: 'smooth'
-    });
-  };
-
-  return (
-    <div className={styles.mainContainer}>
-      <div className={styles.sectionTitle}>
-        <h2>About Me</h2>
-        <p className={styles.subHeading}>some fun facts about me</p>
+const AboutMe = () => (
+  <main className={styles.page}>
+    <section className={styles.intro}>
+      <div className={styles.imageSide}>
+        <StaticImage
+          src="../../images/profile3.png"
+          alt="Raveen Prabhu smiling against a textured cream wall"
+          className={styles.photo}
+          placeholder="blurred"
+        />
       </div>
-      <div className={styles.aboutMeContainer}>
-        <div className={styles.imageContainer}>
-          <StaticImage
-            src="../../images/profile3.png" // Replace with the path to your static image
-            alt="Raveen Prabhu smiling against a textured cream wall"
-            className={styles.profileImage}
-            placeholder="blurred"
-          />
-        </div>
-        <div className={styles.textContainer}>
-          <p className={styles.description}>{aboutMeData.introduction}</p>
-          <p className={styles.description}>{aboutMeData.mainDescription}</p>
-          {showMore && (
-            <div>
-              {aboutMeData.extendedDescription.map((paragraph, index) => (
-                <p key={index} className={styles.description}>{paragraph}</p>
-              ))}
-            </div>
-          )}
-          <div className={styles.buttonContainer}>
-            <button className={styles.button} onClick={toggleShowMore}>
-              {showMore ? 'Read less' : 'Tell me more!'}
-            </button>
-            <button className={styles.button} onClick={scrollToSkills}>
-              See my skills
-            </button>
+      <div className={styles.textSide}>
+        <p className={styles.eyebrow}>About me</p>
+        <h1 className={styles.headline}>{aboutMeData.headline}</h1>
+        {aboutMeData.story.map((p, i) => (
+          <p key={i} className={styles.body}>{p}</p>
+        ))}
+      </div>
+    </section>
+
+    <section className={styles.block}>
+      <h2 className={styles.blockTitle}>Quick facts</h2>
+      <dl className={styles.facts}>
+        {aboutMeData.facts.map(f => (
+          <div key={f.label} className={styles.fact}>
+            <dt>{f.label}</dt>
+            <dd>{f.value}</dd>
           </div>
-        </div>
+        ))}
+      </dl>
+    </section>
+
+    <section id="skills" className={styles.block}>
+      <h2 className={styles.blockTitle}>Skills</h2>
+      <div className={styles.skillGroups}>
+        {aboutMeData.skills.map(g => (
+          <div key={g.group} className={styles.skillGroup}>
+            <h3>{g.group}</h3>
+            <ul className={styles.chips}>
+              {g.items.map(s => <li key={s}>{s}</li>)}
+            </ul>
+          </div>
+        ))}
       </div>
-      <SkillsSection />
-    </div>
-  );
-}
+    </section>
+  </main>
+);
 
 export default AboutMe;

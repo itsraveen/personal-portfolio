@@ -7,7 +7,13 @@ export const workExperiences = [
     duration: "Apr 2025 – Jul 2026",
     place: "Gigspresso (Singapore)",
     link: "https://gigspresso.com",
-    subDescription: "I built and launched a two-sided marketplace that connects brands with micro-creators for user-generated content. I owned everything from product design and development to creator acquisition, growth and operations. I ran 20+ user interviews to shape the MVP and go-to-market strategy, onboarded 15 creators and several brand partners, launched our first live campaign, and improved campaign engagement by 15% based on user feedback.",
+    subDescription: "Built and launched a two-sided marketplace connecting brands with micro-creators for user-generated content, owning product, growth and operations.",
+    responsibilities: [
+      "Ran 20+ user interviews to shape the MVP and go-to-market strategy.",
+      "Onboarded 15 creators and several brand partners, and launched our first live campaign.",
+      "Improved campaign engagement by 15% by iterating on user feedback.",
+      "Owned everything from product design and development to creator acquisition and operations.",
+    ],
     images: [
       { src: "gigspresso1.png", caption: "Gigspresso on mobile: UGC campaigns for brands" },
       { src: "gigspresso2.png", caption: "Launch campaign for brands" },
@@ -20,11 +26,11 @@ export const workExperiences = [
     place: "Eye-share (Norway & Singapore)",
     subDescription: "Eye-share is a Norwegian software company that automates invoice processing and purchase-to-pay for enterprises. I joined as one of its first five employees in Singapore and worked with clients across Asia and Europe.",
     responsibilities: [
-      "Helped shape Eye-share's expansion into Asia, adapting service models and SLAs to what clients in the region expected.",
-      "Supported enterprise sales through pre-sales consulting, turning prospects' needs into tailored solutions.",
-      "Advised C-suite stakeholders in Norway, Greece and Hong Kong, which built a pipeline of 3+ follow-on projects.",
-      "Led three cross-border enterprise implementations from start to go-live, with 100% client retention.",
       "Cut processing time by 80% and operating costs by 25% through automation and integrations with SAP and Oracle (20,000+ transactions a month).",
+      "Helped shape Eye-share's expansion into Asia, adapting service models and SLAs to what clients in the region expected.",
+      "Advised C-suite stakeholders in Norway, Greece and Hong Kong, which built a pipeline of 3+ follow-on projects.",
+      "Supported enterprise sales through pre-sales consulting, turning prospects' needs into tailored solutions.",
+      "Led three cross-border enterprise implementations from start to go-live, with 100% client retention.",
     ],
     images: [
       { src: "eye-share-pioneer-memebers.png", caption: "Pioneering members of Eye-share Singapore" },

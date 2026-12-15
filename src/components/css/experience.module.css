@@ -1,135 +1,205 @@
-.container {
-  padding: 20px 0; /* Keeps general padding around the entire section */
+.page {
+  box-sizing: border-box;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: calc(60px + clamp(32px, 6vh, 72px)) clamp(20px, 5vw, 64px) clamp(48px, 8vh, 96px);
+  color: #1d1d1f;
 }
 
-.cards {
-  margin-left: 10%;
+.page *, .page *::before, .page *::after { box-sizing: border-box; }
+
+.header { margin-bottom: clamp(32px, 5vw, 56px); }
+
+.eyebrow {
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8a5a44;
 }
 
-.heading {
-  text-align: left; /* Align text to the left */
-  font-size: 32px; /* Large font size */
-  color: #333333; /* Dark grey color */
-  margin: 20px 0; /* Margin top and bottom for spacing */
-  padding: 0 0; /* Padding on the sides */
-  font-weight: bold; /* Bold font weight */
+.headline {
+  margin: 0 0 18px;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
+.resume {
+  font-weight: 600;
+  color: #1d1d1f;
+  text-decoration: none;
+  border-bottom: 2px solid #8a5a44;
+  padding-bottom: 2px;
+}
+
+.resume:hover { color: #8a5a44; }
+
+.section {
+  padding-top: clamp(28px, 4vw, 40px);
+  margin-top: clamp(28px, 4vw, 40px);
+  border-top: 1px solid #e6e2de;
+}
 
 .sectionTitle {
+  margin: 0 0 28px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b6b70;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 32px;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 4px;
+  font-size: 0.85rem;
+  color: #6b6b70;
+}
+
+.dates { font-weight: 600; color: #1d1d1f; }
+
+.body {
   position: relative;
-  text-align: center;
-  margin-bottom: 20px; /* Keeps a minimal margin below the title */
+  padding: 0 0 40px 28px;
+  border-left: 2px solid #e6e2de;
 }
 
-.sectionTitle h2 {
-  font-size: 7em; /* Large font size for impact */
-  font-weight: bold; /* Bold font weight for visibility */
-  z-index: 2; /* Ensures the text is above any overlapping elements */
-  display: inline-block;
-  padding: 0 40px; /* Padding on the sides of the title */
-  position: relative;
-  margin-bottom: -40px; /* Pulls the subheading closer to the title */
-}
+.entry:last-child .body { padding-bottom: 8px; }
 
-.sectionTitle p {
-  padding-top: 30px; /* Added padding to create space above the subheading */
-  font-size: 1.2em; /* Ensures the subheading is clearly readable */
-  margin: 0 auto; /* Centers the subheading and removes any default margin */
-  max-width: 80%; /* Controls the width to maintain readability */
-}
-
-.sectionTitle::before {
-  content: '';
+.node {
   position: absolute;
-  top: -50px; /* Adjusted to move the background higher */
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%; /* Full width to align with the container */
-  height: 100%; /* Increased height to cover more area */
-  background: #f9f6f3; /* Beige background color */
-  z-index: 1; /* Keeps the background behind the text */
+  left: -7px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #8a5a44;
 }
 
-.experienceSection {
-  margin-bottom: 20px; /* Space between sections */
+.org {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0 0 4px;
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
-.title {
-  font-size: 24px;
-  color: #333333;
-  margin-bottom: 10px;
+.extLink {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #8a5a44;
+  text-decoration: none;
 }
 
-.description {
-  font-size: 16px;
-  color: #666666;
+.extLink:hover { text-decoration: underline; }
+
+.role {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #4a4a4f;
 }
 
-.duration {
-  font-size: 14px;
-  color: #999999;
-  margin-bottom: 10px;
+.metaMobile { display: none; }
+
+.summary {
+  margin: 0 0 14px;
+  max-width: 680px;
+  line-height: 1.65;
+  color: #4a4a4f;
 }
 
-/* Mobile Styles */
-@media (max-width: 768px) {
-  .cards {
-    margin: 0 10px; /* Remove left margin on smaller screens */
-  }
-
-  .sectionTitle h2 {
-    font-size: 4em; /* Adjust font size for smaller screens */
-    padding: 0 0px; /* Reduced padding */
-    margin-top: 5vh;
-  }
-
-  .sectionTitle p {
-    font-size: 1em; /* Adjust font size for smaller screens */
-    max-width: 90%; /* Increase max-width for better readability */
-  }
-
-  .experienceSection {
-    margin-bottom: 0px; /* Reduced margin for smaller screens */
-  }
-
-  .title {
-    font-size: 20px; /* Smaller font size for mobile */
-  }
-
-  .description {
-    font-size: 14px; /* Smaller font size for mobile */
-  }
-
-  .duration {
-    font-size: 12px; /* Smaller font size for mobile */
-  }
+.bullets {
+  margin: 0 0 14px;
+  padding-left: 18px;
+  max-width: 680px;
 }
 
-@media (max-width: 480px) {
-  .sectionTitle h2 {
-    font-size: 2.5em; /* Further reduced font size for very small screens */
-    padding: 0 10px; /* Further reduced padding */
-  }
+.bullets li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+  color: #1d1d1f;
+}
 
-  .sectionTitle p {
-    font-size: 0.9em; /* Further reduced font size for very small screens */
-    max-width: 95%; /* Increase max-width for very small screens */
-  }
+.bullets li::marker { color: #8a5a44; }
 
-  .experienceSection {
-    margin-bottom: 10px; /* Further reduced margin for very small screens */
-  }
+.more { animation: fadeIn 0.25s ease; }
 
-  .title {
-    font-size: 18px; /* Further reduced font size */
-  }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
-  .description {
-    font-size: 12px; /* Further reduced font size */
-  }
+.achievement {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  max-width: 680px;
+  border-radius: 12px;
+  background: #f6f4f1;
+  line-height: 1.55;
+  font-size: 0.95rem;
+}
 
-  .duration {
-    font-size: 10px; /* Further reduced font size */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 4px 0 16px;
+  max-width: 680px;
+}
+
+.gallery figure { margin: 0; }
+
+.gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.gallery figcaption {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: #6b6b70;
+}
+
+.toggle {
+  padding: 8px 14px;
+  border: 1px solid #e6e2de;
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1d1d1f;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.toggle:hover { border-color: #8a5a44; background: #f6f4f1; }
+
+@media (max-width: 720px) {
+  .entry { grid-template-columns: 1fr; gap: 0; }
+  .meta { display: none; }
+  .metaMobile {
+    display: block;
+    margin: -6px 0 12px;
+    font-size: 0.85rem;
+    color: #6b6b70;
   }
+  .body { padding-left: 22px; }
+  .gallery { grid-template-columns: 1fr 1fr; gap: 10px; }
 }

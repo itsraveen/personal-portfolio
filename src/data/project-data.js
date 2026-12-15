@@ -143,7 +143,7 @@ const projectData = [
     {
         id: 10,
         title: "CheckMed",
-        category: "others",
+        category: "business",
         image: "checkmed.png",
         technologies: "Start-up Pitch Deck",
         description: "CheckMed is a MedTech Startup which uses Artificial Intelligence to provide personalized guidance and ongoing support to better plan and manage Medical Screenings to increase the uptake of medical screenings in Singapore.",
